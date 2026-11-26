@@ -12,6 +12,13 @@ else
   WORKSPACE=$(cd "$1" && pwd)
   test "$WORKSPACE" != "$HOME"
   shift 1
+  EXTRA_VOLUMES=()
+  while [[ $# -gt 0 ]]; do
+    test -d "$1" || break
+    VOLUME=$(cd "$1" && pwd)
+    EXTRA_VOLUMES+=(-v "$VOLUME:$VOLUME")
+    shift 1
+  done
 fi
 
 docker run --rm \
@@ -25,6 +32,7 @@ docker run --rm \
     -v $HOME/.local:$HOME/.local \
     -v $HOME/.pi:$HOME/.pi \
     -v $WORKSPACE:$WORKSPACE \
+    "${EXTRA_VOLUMES[@]}" \
     -w $WORKSPACE \
     $([[ "$*" =~ -p ]] || echo -it) \
     wizawu/agent:latest pi --offline --approve "$@"

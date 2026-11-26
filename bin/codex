@@ -12,6 +12,13 @@ else
   WORKSPACE=$(cd "$1" && pwd)
   test "$WORKSPACE" != "$HOME"
   shift 1
+  EXTRA_VOLUMES=()
+  while [[ $# -gt 0 ]]; do
+    test -d "$1" || break
+    VOLUME=$(cd "$1" && pwd)
+    EXTRA_VOLUMES+=(-v "$VOLUME:$VOLUME")
+    shift 1
+  done
 fi
 
 docker run --rm \
@@ -25,6 +32,7 @@ docker run --rm \
     -v $HOME/.local:$HOME/.local \
     -v $HOME/.codex:$HOME/.codex \
     -v $WORKSPACE:$WORKSPACE \
+    "${EXTRA_VOLUMES[@]}" \
     -w $WORKSPACE \
     -it -e OPENAI_API_KEY=$(jq -r .providers.teamorouter.apiKey $HOME/.pi/agent/models.json) \
     wizawu/agent:latest codex --dangerously-bypass-approvals-and-sandbox --no-daemon "$@"
