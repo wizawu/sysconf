@@ -43,7 +43,7 @@ RUN npm install -g @openai/codex@0.172.0 && \
     npm cache clean --force
 
 # https://github.com/MoonshotAI/kimi-code/releases
-RUN wget -q -O /usr/bin/kimi https://code.kimi.com/kimi-code/binaries/2.8.0/kimi-code-linux-x64 && \
+RUN wget -q -O /usr/bin/kimi https://code.kimi.com/kimi-code/binaries/2.8.1/kimi-code-linux-x64 && \
     chmod +x /usr/bin/kimi
 
 RUN chmod 755 /usr/bin && chmod -R a+rX /root
@@ -53,10 +53,10 @@ RUN mkdir -p /home/wizawu/.agents && \
     git clone --depth 1 https://github.com/anthropics/skills.git /tmp/skills && \
     rm -rf /tmp/skills/skills/claude-api && \
     mv /tmp/skills/skills /home/wizawu/.agents/skills && \
-    rm -rf /tmp/skills && \
-    mkdir /home/wizawu/.agents/skills/browser
+    rm -rf /tmp/skills
 
 COPY browser/SKILL.md browser/browse.py /home/wizawu/.agents/skills/browser/
+COPY effective-coding/SKILL.md /home/wizawu/.agents/skills/effective-coding/
 
 RUN mkdir -p /home/wizawu/.agents/skills/grilling && \
     wget -q -O /home/wizawu/.agents/skills/grilling/SKILL.md \
