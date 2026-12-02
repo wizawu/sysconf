@@ -1,6 +1,6 @@
 [/]
 app-title='${sessionName}'
-copy-on-select=true
+copy-on-select=false
 prompt-on-delete-profile=true
 quake-specific-monitor=0
 session-name='${directory}'
@@ -22,6 +22,7 @@ background-color='#272822'
 background-transparency-percent=8
 badge-color='#AC7EA8'
 badge-color-set=false
+bold-color-set=false
 bold-is-bright=true
 cell-height-scale=1.3000000000000003
 cell-width-scale=1.0
