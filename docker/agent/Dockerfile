@@ -1,6 +1,7 @@
 FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH=/opt/jdk/bin:/opt/gradle/bin:$PATH
 RUN sed -i 's|http://.*.ubuntu.com/ubuntu|http://mirrors.tuna.tsinghua.edu.cn/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends \
@@ -39,7 +40,7 @@ RUN wget -q -O- https://github.com/earendil-works/pi/releases/download/v1.8.0/pi
     pi install npm:@the-agency/pi-spec-kit
 
 # https://github.com/openai/codex/releases
-RUN npm install -g @openai/codex@0.173.0 && \
+RUN npm install -g @openai/codex@0.174.0 && \
     npm cache clean --force
 
 # https://github.com/MoonshotAI/kimi-code/releases

@@ -31,6 +31,8 @@ docker run --rm \
     -v /etc/group:/etc/group:ro \
     -v $HOME/.local:$HOME/.local \
     -v $HOME/.pi:$HOME/.pi \
+    -v $HOME/local/gradle-6.9.2:/opt/gradle \
+    -v $JAVA_HOME:/opt/jdk \
     -v $WORKSPACE:$WORKSPACE \
     "${EXTRA_VOLUMES[@]}" \
     -w $WORKSPACE \
