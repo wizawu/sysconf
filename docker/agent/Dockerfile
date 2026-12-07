@@ -44,7 +44,7 @@ RUN npm install -g @openai/codex@0.174.0 && \
     npm cache clean --force
 
 # https://github.com/MoonshotAI/kimi-code/releases
-RUN wget -q -O /usr/bin/kimi https://code.kimi.com/kimi-code/binaries/2.9.0/kimi-code-linux-x64 && \
+RUN wget -q -O /usr/bin/kimi https://code.kimi.com/kimi-code/binaries/2.9.1/kimi-code-linux-x64 && \
     chmod +x /usr/bin/kimi
 
 RUN chmod 755 /usr/bin && chmod -R a+rX /root
