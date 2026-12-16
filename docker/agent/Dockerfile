@@ -40,11 +40,11 @@ RUN wget -q -O- https://github.com/earendil-works/pi/releases/download/v1.10.0/p
     pi install npm:@the-agency/pi-spec-kit
 
 # https://github.com/openai/codex/releases
-RUN npm install -g @openai/codex@0.177.4 && \
+RUN npm install -g @openai/codex@0.178.0 && \
     npm cache clean --force
 
 # https://github.com/MoonshotAI/kimi-code/releases
-RUN wget -q -O /usr/bin/kimi https://code.kimi.com/kimi-code/binaries/2.10.0/kimi-code-linux-x64 && \
+RUN wget -q -O /usr/bin/kimi https://code.kimi.com/kimi-code/binaries/2.10.1/kimi-code-linux-x64 && \
     chmod +x /usr/bin/kimi
 
 RUN chmod 755 /usr/bin && chmod -R a+rX /root
@@ -61,7 +61,10 @@ COPY effective-coding/SKILL.md /home/wizawu/.agents/skills/effective-coding/
 
 RUN mkdir -p /home/wizawu/.agents/skills/grilling && \
     wget -q -O /home/wizawu/.agents/skills/grilling/SKILL.md \
-    https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md
+    https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md && \
+    cd /home/wizawu/.agents/skills/grilling && \
+    echo '' >> SKILL.md && \
+    echo 'If a single round has more than 3 questions, ask them one by one instead of listing them all at once.' >> SKILL.md
 
 RUN mkdir -p /home/wizawu/.agents/skills/git-commit && \
     wget -q -O /home/wizawu/.agents/skills/git-commit/SKILL.md \
