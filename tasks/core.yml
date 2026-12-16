@@ -21,6 +21,7 @@
       - fping
       - git-extras
       - git-lfs
+      - glow
       - gnupg1
       - htop
       - httrack
