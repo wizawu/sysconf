@@ -40,7 +40,7 @@ RUN wget -q -O- https://github.com/earendil-works/pi/releases/download/v1.10.0/p
     pi install npm:@the-agency/pi-spec-kit
 
 # https://github.com/openai/codex/releases
-RUN npm install -g @openai/codex@0.178.0 && \
+RUN npm install -g @openai/codex@0.179.0 && \
     npm cache clean --force
 
 # https://github.com/MoonshotAI/kimi-code/releases

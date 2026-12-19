@@ -29,7 +29,7 @@ if [[ "$1" = "-b" ]]; then
     awesome-client 'awesome.restart()' || echo
 
     # background
-    hsetroot /usr/share/awesome/themes/default/background.png
+    hsetroot -full /usr/share/awesome/themes/default/background.png
 
     # fcitx
     nohup fcitx -rd &>>/tmp/fcitx.log &
