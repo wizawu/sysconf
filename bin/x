@@ -26,13 +26,10 @@ if [[ "$1" = "-b" ]]; then
     sleep 1
     sudo chmod a-x /usr/bin/mate-panel
     pkill -f mate-panel || echo
-    awesome-client 'awesome.restart()' || echo
+    awesome-client 'awesome.restart()' || sleep 1
 
-    # background
     hsetroot -full /usr/share/awesome/themes/default/background.png
-
-    # fcitx
-    nohup fcitx -rd &>>/tmp/fcitx.log &
+    fcitx -rd 2>/dev/null
     im-config -n fcitx
 
     exit
