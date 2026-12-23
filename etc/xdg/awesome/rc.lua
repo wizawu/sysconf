@@ -110,7 +110,10 @@ myawesomemenu = {
 }
 
 mymainmenu = awful.menu({ items = { { "awesome", myawesomemenu, beautiful.awesome_icon },
-                                    { "open terminal", terminal },
+                                    -- @wizawu --
+                                    { "terminal", terminal },
+                                    { "wallpaper", "hsetroot -full /usr/share/awesome/themes/default/background.png" },
+                                    -- @end --
                                   }
                         })
 
@@ -187,12 +190,8 @@ end
 screen.connect_signal("property::geometry", set_wallpaper)
 
 -- @wizawu --
-local function self_restart()
-    awful.spawn.with_shell("sleep 1 && hsetroot -full /usr/share/awesome/themes/default/background.png")
-    awesome.restart()
-end
-screen.connect_signal("added", self_restart)
-screen.connect_signal("removed", self_restart)
+screen.connect_signal("added", awesome.restart)
+screen.connect_signal("removed", awesome.restart)
 -- @end --
 
 awful.screen.connect_for_each_screen(function(s)
