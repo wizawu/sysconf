@@ -40,7 +40,7 @@ RUN wget -q -O- https://github.com/earendil-works/pi/releases/download/v1.11.0/p
     pi install npm:@the-agency/pi-spec-kit
 
 # https://github.com/openai/codex/releases
-RUN npm install -g @openai/codex@0.179.0 && \
+RUN npm install -g @openai/codex@0.180.0 && \
     npm cache clean --force
 
 # https://github.com/MoonshotAI/kimi-code/releases
@@ -65,6 +65,10 @@ RUN mkdir -p /home/wizawu/.agents/skills/grilling && \
     cd /home/wizawu/.agents/skills/grilling && \
     echo '' >> SKILL.md && \
     echo 'If a single round has more than 3 questions, ask them one by one instead of listing them all at once.' >> SKILL.md
+
+RUN mkdir -p /home/wizawu/.agents/skills/grill-with-docs && \
+    wget -q -O /home/wizawu/.agents/skills/grill-with-docs/SKILL.md \
+    https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/grill-with-docs/SKILL.md
 
 RUN mkdir -p /home/wizawu/.agents/skills/git-commit && \
     wget -q -O /home/wizawu/.agents/skills/git-commit/SKILL.md \
