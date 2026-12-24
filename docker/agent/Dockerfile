@@ -74,12 +74,12 @@ RUN mkdir -p /home/wizawu/.agents/skills/grill-with-docs && \
     wget -q -O /home/wizawu/.agents/skills/grill-with-docs/SKILL.md \
     https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/domain-modeling/SKILL.md && \
     cd /home/wizawu/.agents/skills/grill-with-docs && \
-    printf '\n\n---\n\n' >> SKILL.md && \
+    printf '\n\n' >> SKILL.md && \
     wget -q -O - https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md >> SKILL.md && \
-    printf '\n\n---\n\n' >> SKILL.md && \
+    printf '\n\n' >> SKILL.md && \
     wget -q -O - https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/domain-modeling/ADR-FORMAT.md >> SKILL.md && \
     sed -i 's|^name:.*|name: grill-with-docs|' SKILL.md && \
-    sed -i "s|^description:.*|description: A relentless interview combining grilling and domain-modeling to sharpen plans and domain terminology, and write GLOSSARY.md and ADRs.|" SKILL.md && \
+    sed -i "s|^description:.*|description: A relentless interview combining [grilling](../grilling/SKILL.md) and domain-modeling to sharpen plans and domain terminology, and write GLOSSARY.md and ADRs.|" SKILL.md && \
     sed -i -e 's|(\./GLOSSARY-FORMAT\.md)|(#glossarymd-format)|g' -e 's|(\./ADR-FORMAT\.md)|(#adr-format)|g' SKILL.md
 
 RUN mkdir -p /home/wizawu/.agents/skills/git-commit && \
