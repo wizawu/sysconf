@@ -1,0 +1,42 @@
+#!/bin/bash
+
+set -ex
+if [[ -z $1 ]]; then
+  if [[ $PWD = $HOME ]]; then
+    WORKSPACE=$HOME/tmp
+  else
+    WORKSPACE=$PWD
+  fi
+else
+  test -d "$1"
+  WORKSPACE=$(cd "$1" && pwd)
+  test "$WORKSPACE" != "$HOME"
+  shift 1
+  EXTRA_VOLUMES=()
+  while [[ $# -gt 0 ]]; do
+    test -d "$1" || break
+    VOLUME=$(cd "$1" && pwd)
+    EXTRA_VOLUMES+=(-v "$VOLUME:$VOLUME")
+    shift 1
+  done
+fi
+
+docker run --rm \
+    --user $(id -u):$(id -g) \
+    --network host \
+    -e DISPLAY \
+    -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+    -v $HOME/.Xauthority:$HOME/.Xauthority:ro \
+    -v /etc/passwd:/etc/passwd:ro \
+    -v /etc/group:/etc/group:ro \
+    -v /etc/hosts:/etc/hosts:ro \
+    -v $HOME/.local:$HOME/.local \
+    -v $HOME/.minimax:$HOME/.minimax \
+    -v $HOME/.gradle:$HOME/.gradle \
+    -v $HOME/local/gradle-6.9.2:/opt/gradle \
+    -v $JAVA_HOME:/opt/jdk \
+    -v $WORKSPACE:$WORKSPACE \
+    "${EXTRA_VOLUMES[@]}" \
+    -w $WORKSPACE \
+    $([[ "$1" == exec ]] || echo -it) \
+    wizawu/agent:latest mcode "$@"

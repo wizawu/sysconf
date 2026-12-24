@@ -5,7 +5,7 @@ set -e
 if [[ "$1" == "am" ]] && [[ -z "$2" ]]; then
   /usr/bin/git commit --amend
   exit
-elif [[ $PWD =~ ^/home/wizawu/(repos|vibe)(/.*|$) ]]; then
+elif [[ $PWD =~ ^/home/wizawu/repos(/.*|$) ]]; then
   if [[ -d .git ]]; then
     /usr/bin/git config user.name $(echo d2h1YWwK | base64 -d)
     /usr/bin/git config user.email $(echo d2h1YWxAc2VydnlvdS5jb20uY24K | base64 -d)

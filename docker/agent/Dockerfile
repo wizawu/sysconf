@@ -43,6 +43,10 @@ RUN wget -q -O- https://github.com/earendil-works/pi/releases/download/v1.11.0/p
 RUN npm install -g @openai/codex@0.180.0 && \
     npm cache clean --force
 
+# https://github.com/MiniMax-AI/minimax-code/releases
+RUN npm install -g @minimax-ai/code@0.9.2 && \
+    npm cache clean --force
+
 # https://github.com/MoonshotAI/kimi-code/releases
 RUN wget -q -O /usr/bin/kimi https://code.kimi.com/kimi-code/binaries/2.11.0/kimi-code-linux-x64 && \
     chmod +x /usr/bin/kimi

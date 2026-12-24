@@ -2,13 +2,14 @@
 
 ## docker/agent/Dockerfile Update Check Workflow
 
-This Dockerfile installs three external tools. Here is the complete workflow for checking and updating them.
+This Dockerfile installs four external tools. Here is the complete workflow for checking and updating them.
 
 ### Tools (with version-source URL)
 
 - pi — `https://github.com/earendil-works/pi/releases`
 - codex — `https://github.com/openai/codex/releases`
 - kimi-cli — `https://github.com/MoonshotAI/kimi-code/releases`
+- minimax-code — `https://github.com/MiniMax-AI/minimax-code/releases` (npm package `@minimax-ai/code`, CLI binary `mcode`)
 
 ### Update Logic
 
