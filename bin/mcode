@@ -39,4 +39,4 @@ docker run --rm \
     "${EXTRA_VOLUMES[@]}" \
     -w $WORKSPACE \
     $([[ "$1" == exec ]] || echo -it) \
-    wizawu/agent:latest mcode "$@"
+    wizawu/agent:latest mcode --no-ptc "$@"
