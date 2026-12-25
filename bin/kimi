@@ -25,6 +25,8 @@ docker run --rm \
     --user $(id -u):$(id -g) \
     --network host \
     -e DISPLAY \
+    -e TZ=Asia/Shanghai \
+    -v /usr/share/zoneinfo/Asia/Shanghai:/etc/localtime:ro \
     -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
     -v $HOME/.Xauthority:$HOME/.Xauthority:ro \
     -v /etc/passwd:/etc/passwd:ro \
